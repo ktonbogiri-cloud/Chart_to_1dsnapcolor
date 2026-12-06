@@ -24,6 +24,7 @@ hotmode = document.getElementById("hotmode")
 hot_switch = document.getElementById("hotmode_switch")
 
 mainbgheightslider = document.getElementById("mainheight")
+BPMbg = document.getElementById("BPMbg")
 
 video = document.getElementById("video")
 videosizeslider = document.getElementById("videosizeslider")

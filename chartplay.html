@@ -90,10 +90,10 @@
         
             <div id = "chartplaywindow" class = "chartplaywindow">
                 <input type="range" id="mainhorizon" min="0" max="1000" value="500" class="mainhorizon">
-                <input type="range" id="mainheight" min="0" max="1000" value="600" class="mainheight">
+                <input type="range" id="mainheight" min="0" max="1000" value="200" class="mainheight">
 
                 <input type="range" id="BPMhorizon" min="0" max="1000" value="50" class="mainhorizon" style="bottom: auto;top: 0;">
-                <input type="range" id="BPMheight" min="0" max="1000" value="200" class="mainheight" style="right: auto;left: 0;transform-origin: top left;transform: rotate(-90deg) translateY(0px);">
+                <input type="range" id="BPMheight" min="0" max="1000" value="300" class="mainheight" style="right: auto;left: 0;transform-origin: top left;transform: rotate(-90deg) translateY(0px);">
 
                 <div id="chartshow" class="chartshowwindow" style="left: 50%;transform: translateX(-48.5%);background: none;overflow: hidden;position: absolute;top: 0px;z-index: 2;">
                     <div id="chart" class="chartshowwindow" style="width: 1370px;background: #0a0a0a;position: absolute;"></div>
@@ -132,7 +132,6 @@
                     padding-left: 30px;padding-top: 60px;
                     grid-template-columns: 80px 160px 100px;
                     grid-template-rows: repeat(9, 60px);">
-
                 </div>  
             </div>
         </div>
@@ -140,6 +139,12 @@
         <div class="panelwindow_main">
             <div class="divider" id="divider"></div>
             <div class="panelwindow" style="width: 330px;height: 90px;padding: 15px 20px;display: grid;grid-template-columns: 90px 50px 90px 50px 100px;grid-template-rows: repeat(2, 50px);">
+                <button id = "videoshow" class = "button" onclick="videodisplay(this)" style="position: relative;left: 0px;width: 80px;height: 40px;flex: none;">视频关</button>
+                <button class = "button" style="width: 40px;" onclick="videooffsetred()">◁</button>
+                <input id = "video_offset"  class = "input" style="width: 80px;background: #222222;" type="number" placeholder="偏移/ms" maxlength="6" oninput="if(this.value.length>4)this.value=this.value.slice(0,6)" >
+                <button class = "button" style="width: 40px;" onclick="videooffsetplus()">▷</button>
+                <button class="button" style="width: 40px;background: #ffffffc7;color: #000000;" onclick="videooffsetreset()">◯</button>
+            
                 <button id = "audio_on" class = "button" onclick="audio_on_off(this)" style="position: relative;width: 80px;height: 40px;flex: none;background: #02de98;color: #000000;">打击开</button>
                 <button class = "button" style="width: 40px;" onclick="audiooffsetred()">◁</button>
                 <input id = "audio_offset"  class = "input" style="width: 80px;background: #222222;" type="number" placeholder="偏移/ms" maxlength="6" oninput="if(this.value.length>4)this.value=this.value.slice(0,6) " >
@@ -171,13 +176,7 @@
                 </div>
             </div>
             
-            <div class="panelwindow" style="width: 340px;padding: 15px 20px;height: 90px;display: flex;flex-wrap: wrap;gap: 5px 10px;">
-                <button id = "videoshow" class = "button" onclick="videodisplay(this)" style="position: relative;left: 0px;width: 80px;height: 40px;flex: none;">视频关</button>
-                <button class = "button" style="width: 40px;" onclick="videooffsetred()">◁</button>
-                <input id = "video_offset"  class = "input" style="width: 80px;background: #222222;" type="number" placeholder="偏移/ms" maxlength="6" oninput="if(this.value.length>4)this.value=this.value.slice(0,6)" >
-                <button class = "button" style="width: 40px;" onclick="videooffsetplus()">▷</button>
-                <button class="button" style="width: 40px;background: #ffffffc7;color: #000000;" onclick="videooffsetreset()">◯</button>
-
+            <div class="panelwindow" style="width: 340px;padding: 15px 20px;height: 90px;display: flex;flex-wrap: wrap;gap: 0px 10px;">
                 <button class="button" style="width: 25px;height: 25px;background: #ffffffc7;color: #000000;font-size: 14px;font-weight: 100;" onclick="videovolumereset()">V</button>
                 <input class="custom-range" type="range" id="audiosizeslider" min="0" max="100" value="100" style="width: 270px;top: 10px;position: relative;">
 

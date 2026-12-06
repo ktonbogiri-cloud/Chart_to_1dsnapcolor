@@ -67,8 +67,8 @@ function snapcolor(note,mode = 1){
                         hitsoundplay(count,0);
                     }
                 }
-                chartplay(count,notecolor,index,delay,BPM)
-            },hit_delay*1000,note,count,notecolor,index,delay,BPM);
+                chartplay(count,notecolor,index,delay,BPM,notenum)
+            },hit_delay*1000,note,count,notecolor,index,delay,BPM,notenum);
             animation_array.push(animation);
         }else if(mode === 2){
 
@@ -138,13 +138,13 @@ function next_page(){
     readchart();
 }
 
-function chartplay(count,notecolor,index,delay,BPM){//每次只传入同时刻上的notes
+function chartplay(count,notecolor,index,delay,BPM,notenum){//每次只传入同时刻上的notes
     if(state.phi_window){
         if(index != null){phiplay(notecolor,count,index,delay,BPM)}
         delay_pos += 1
     }
     else if(state.jubeat_window){
-        if(index != null){Jubeatplay(notecolor,count,index,delay,BPM)}
+        if(index != null){Jubeatplay(notecolor,notenum,index,delay,BPM)}
         delay_pos += 1
     }
 }
@@ -159,7 +159,7 @@ function start(){
     if(running){requestAnimationFrame(start)}
 }
 
-function Jubeatplay(notecolor,count,index,delay){
+function Jubeatplay(notecolor,notenum,index,delay){
     for(let i of index){
         let hold = false
         if(i.includes("h")){
@@ -174,6 +174,7 @@ function Jubeatplay(notecolor,count,index,delay){
         note.style.setProperty("--notecolor",nc)
         note.style.color = "rgba(255, 255, 255, 1)";
         note.innerText = notenum;
+        note.style.fontWeight = "bold";
         note.style.animation = "";
         void note.offsetWidth;
         note.style.animation = "notefade 0.5s ease-in forwards"; 
@@ -213,6 +214,8 @@ function phiplay(notecolor,count,index,delay,BPM){
         }else if(i.includes("f") && state.flickshow){
             i = i.split("f")[0]
             type = 4
+        }else if(i == -1){
+            i = 550
         }
         const nc = notecolors[notecolor];
         const id = crypto.randomUUID();

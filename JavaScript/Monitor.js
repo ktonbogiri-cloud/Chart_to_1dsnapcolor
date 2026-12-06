@@ -19,7 +19,9 @@ document.onkeydown = (event) => {
     }else if(event.key === "f") {
         document.getElementById("chartplaywindow").requestFullscreen();
     }else if(event.key === "j") {
-        chartshowopen();
+        jubeatchartopen();
+    }else if(event.key === "p") {
+        phichartopen();
     }
     keyPressed = true
 };
@@ -54,8 +56,6 @@ chartplaywindow.addEventListener("wheel", (e) => {
     }
 })
 
-BPMbg = document.getElementById("BPMbg");
-
 function BPMhorizon(){
     BPMbg.style.left = document.getElementById("BPMhorizon").value/10.3 + "%"
     localStorage.setItem("BPMhorizon", document.getElementById("BPMhorizon").value)
@@ -69,14 +69,6 @@ function BPMheight(){
 }
 BPMheight()
 document.getElementById("BPMheight").oninput = () => BPMheight()
-
-videosizeslider.oninput = () => {
-    video.style.height = videosizeslider.value + "vh"
-}
-
-audiosizeslider.oninput = () => {
-    video.volume = audiosizeslider.value/100
-}
 
 function mainhorizon(){
     rectbody.style.left = document.getElementById("mainhorizon").value/10 + "%"
@@ -105,6 +97,14 @@ charttype.onchange = function(){
 if(charttype.value == "M"){
     maimaidif.style.display = "flex"
     maimaidiftext.style.display = "flex"
+}
+
+videosizeslider.oninput = () => {
+    video.style.height = videosizeslider.value + "vh"
+}
+
+audiosizeslider.oninput = () => {
+    video.volume = audiosizeslider.value/100
 }
 
 jumpto.oninput = () => {

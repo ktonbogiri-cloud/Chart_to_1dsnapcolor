@@ -32,15 +32,17 @@ def fix_time(timelist):
     for note in timelist:
         i["time_span"] = 0
         i["time"] = note["time"]
-        if "index" in note:
-            i["index"] = []
+        i["index"] = []
         i["count"] = 0
         i["type"] = note["type"]
             
         if fixtimelist == [] or note["time"] != fixtimelist[-1]["time"]:#新note
             if note["type"] != 2:
                 i["count"] += 1
-                i["index"].append(note["index"])
+                if "index" in note:
+                    i["index"].append(note["index"])
+                else:
+                    i["index"].append(-1)
             fixtimelist.append(i)
             i = {}
 

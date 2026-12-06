@@ -34,7 +34,6 @@ def chart_info(charttype,foldername,chartname,MAIMAI_difficulty = 3):
                         collect = False
                         break
 
-                    print(end == line[0],line)
                     orginalchart += line
 
         chart_json = orginalchart
@@ -194,7 +193,7 @@ def mm_read(chart_json,chartoffset):
         def time_input(note_data,time):
             note = {}
             def note_input():
-                note["time"] = Fraction(int(time),24)
+                note["time"] = float(Fraction(int(time),24))
                 note["type"] = type_check(note_data)
                 timelist.append(note)
 

@@ -10,7 +10,7 @@ chartname = localStorage.getItem("chartname") || "RE"
 
 approximate_mode = localStorage.getItem("approximate") || 0
 
-mainbgheightslider.value = localStorage.getItem("mainbgheight") || 45
+mainbgheightslider.value = localStorage.getItem("mainbgheight") || 700
 rectbody.style.bottom = mainbgheightslider.value - 25 + "vh"
 
 let mode = localStorage.getItem("mode") || "null"
