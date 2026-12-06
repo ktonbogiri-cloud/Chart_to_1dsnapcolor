@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<head>
+    <title>播放器</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+    <style>
+        @import url(CSS/Window.css);
+        @import url(CSS/TextFont.css);
+        @import url(CSS/Other.css);
+        @import url(CSS/Keyframes.css);
+        body{
+            background: #303030;
+        }
+    </style>
+</head>
+
+<body style="overflow: hidden;">
+    <div class="mainwindow">
+        <div class="upwindow">
+            <div id="settingwindow" class="settingwindow" style="width: 0px;padding-left: 0;margin-right: 0;">
+                <div id = "filetext" class = "text2" style = "flex-basis: 100%;left: 0px;top: 10px ;width: 150;background: none;">文件</div>
+
+                <div class = "text2">谱面文件</div>
+                <button id="chartname" class = "button" style="width: 250px;" onclick="document.getElementById('chartfileurl').click()">选择文件</button>
+                <input id = "chartfileurl" type="file" placeholder="选择文件" value="" autocomplete="off" class = "input" accept=".json" style="display: none;">
+                <div style="flex-basis: 100%;"></div>
+
+                <div class = "text2">视频文件</div>
+                <div id = "videoname" class = "text2" style="width: 40px;">未选择</div>
+                <input id = "videourl" type="file" placeholder="选择文件" value="" autocomplete="off" class = "input" accept=".mp4" style="display: none;">
+                <button id = "videoapply" class = "button" onclick="document.getElementById('videourl').click()">选择文件</button>
+                <div style="flex-basis: 100%;"></div>
+
+                <div class = "text2">热修改模式</div>
+                <button id = "hotmode_switch" class = "button" onclick="hotmode_switch(this)" style="width: 50px;">关</button>
+                <div style="flex-basis: 100%;"></div>
+
+                <button class = "button" onclick="localStorage.clear();" style="width: 380px;left: 0px">清除所有缓存数据</button>
+                <div style="flex-basis: 100%;"></div>
+
+                <div id="hotmode" class="settingwindow" style="background:#333333;left: -10px;position: relative;margin-right: 0px;padding-bottom: 10px;margin-bottom: 20px;padding-left: 20px;">
+                    <div class = "text2" style = "left: 20px;top: 10px ;width: 450px;background: none;">谱面格式化转换</div>
+                        <div style="flex-basis: 100%;"></div>
+                        
+                        <div class = "text2" style = "width: 70px;">原谱路径</div>
+                        <input id = "originchartinput" style="position: relative;width: 270px;border-radius: 22px;font-size: 12px;" type="text" placeholder="输入路径" class = "input" >
+                        <div style="flex-basis: 100%;"></div>
+
+                        <div class = "text2" style = "width: 70px;">谱面类型</div>
+                        <select id = "charttype" class="button" style="text-align: center;width: 200px;">
+                            <option value="J">Jubeat(Malody)</option>
+                            <option value="M">Astro DX</option>
+                            <option value="P">Phigros</option>
+                            <option value="R">Phira</option>
+                        </select>
+                        <div style="flex-basis: 100%;"></div>
+
+                        <div class = "text2" style = "width: 70px;">谱面偏移</div>
+                        <input id = "chartoffset" style="position: relative;width: 50px;border-radius: 22px;" type="number" placeholder="offset" class = "input" >
+
+                        <div id="MAIMAIDIFTEXT" class = "text2" style = "width: 70px;display: none;">谱面序数</div>
+                        <input id = "MAIMAIDIF" style="position: relative;width: 70px;border-radius: 22px;display: none;" type="number" placeholder="lv_" class = "input" >
+                        <div style="flex-basis: 100%;"></div>
+                        
+                        <div id="approximate" class = "text2" style = "width: 70px;">近似取值</div>
+                        <button id = "approximate_switch" class = "button" onclick="approximate_switch(this)" style="width: 50px;position: relative;">关</button>
+                        <div style="flex-basis: 100%;"></div>
+
+                        <button id = "StaticBPM_switch" class = "button" onclick="StaticBPM_switch(this)" style="width: 100px;position: relative;">固定拍号/BPM</button>
+                        <select id = "StaticSG" class="button" style="text-align: center;width: 50px;">
+                            <option value="4/4">4/4</option>
+                            <option value="3/4">3/4</option>
+                            <option value="6/8">6/8</option>
+                        </select>
+                        <input id = "StaticBPM" style="position: relative;width: 80px;border-radius: 22px;" type="number" placeholder="BPM" class = "input" >
+                        <div id = "varBPM" class="rect" style="top: 0px;user-select: none;height: auto;width: 250px;display: none;flex-wrap: wrap;align-content: flex-start;opacity: 1;position: relative;">
+                            <textarea id="bpmlist" type="text" placeholder="" class = "input" style="width: 230px;border-radius: 14px;height: 30px;text-align: left;vertical-align: top;padding: 8px 10px;resize: vertical;font-size: 22px;overflow-y: auto;max-height: 400px;"></textarea>
+                        </div>
+                        <div style="flex-basis: 100%;height: 20px;"></div>
+                        <button class = "button" onclick="process();" style="width: 330px">执行</button>
+                        <div style="flex-basis: 100%;height: 20px;"></div>
+                    <div class = "text2" style="width: 50px;">谱面路径</div>
+                    <input id = "chartfilename" type="text" placeholder="" value="fixchart" class = "input" style="width: 180px;border-radius: 22px;">
+                    <button class = "button" style="width: 80px;" onclick="chartload()">确认</button>
+
+                    <div class = "text2" style="width: 50px;">视频路径</div>
+                    <input id = "videofilename" type="text" placeholder="" value="" class = "input" style="width: 180px;border-radius: 22px;">
+                    <button class = "button" style="width: 80px;"onclick="videoload()">确认</button>
+                </div>
+            </div>
+        
+            <div id = "chartplaywindow" class = "chartplaywindow">
+                <input type="range" id="mainhorizon" min="0" max="1000" value="500" class="mainhorizon">
+                <input type="range" id="mainheight" min="0" max="1000" value="600" class="mainheight">
+
+                <input type="range" id="BPMhorizon" min="0" max="1000" value="50" class="mainhorizon" style="bottom: auto;top: 0;">
+                <input type="range" id="BPMheight" min="0" max="1000" value="200" class="mainheight" style="right: auto;left: 0;transform-origin: top left;transform: rotate(-90deg) translateY(0px);">
+
+                <div id="chartshow" class="chartshowwindow" style="left: 50%;transform: translateX(-48.5%);background: none;overflow: hidden;position: absolute;top: 0px;z-index: 2;">
+                    <div id="chart" class="chartshowwindow" style="width: 1370px;background: #0a0a0a;position: absolute;"></div>
+                </div>
+
+                <div id = "BPMbg" class = "rect" style = "position: absolute;top: 25px;backdrop-filter: blur(20px);background: #ffffff;opacity: 1;width: 82.5px;height:80px;border-radius: 12px;z-index: 10;left: 50%;transform: translateX(-50%);">
+                    <div class = "mainfont" style = "left: 10px;top: 7px;background: none;color: #000000;font-size: 28px;">BPM</div>
+                    <div id = "BPM" class = "mainfont" style = "left: 5px;top: 45px;background: none;color: #000000;font-size: 28px;">?</div>
+                    <div id = "bs" class = "mainfont" style = "left: 45px;top: 40px;background: none;color: #808080;font-size: 18px;line-height: 18px;">4<br>4</div>
+                </div>
+                
+                <div id = "mainbg" class="main" style="--s:1;transform: translateX(-49%) scale(var(--s));transform-origin: left;">
+                    <div class = "rect" style = "backdrop-filter: blur(20px);left: 10px;top: -35px;background:#3b3b3b;opacity: 1;width: 82.5px;height:100px;border-radius: 10px;"></div>
+                    <span id ="combo" class="mainfont" style="width:70px;height: 30px;left:2px;top:28px;font-size: 22px;text-align: center;background: #2d2d2d;">0</span>
+                    <div id = "currentbg" class="rect" style = "width: 1210px;height: 100px;left: 70px;top: -35px;opacity: 1;background: linear-gradient(90deg,#2d2d2d,#2e2e2e);border-left: 0px solid #585858; 
+                                                                box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.635),-6px -6px 12px rgba(255, 255, 255, 0.122);">
+                        <div id = "cbg" class="rect" style="width:960px;height:55px;left:5px;top:5px;background: linear-gradient(90deg,#202020,#202020);transition: width 0.2s ease;
+                                                            border-right: 0px solid #939393;border-bottom: 0px solid #9a9a9a;
+                                                            box-shadow: inset 5px 5px 4px rgba(0,0,0,0.3),inset -3px -3px 2px rgba(255,255,255,0.1);overflow: hidden;">
+                            <div id = "rbeat" class="rect"></div>
+                            <div id = "pos" class="rect"></div>                                    
+                        </div>
+                        <div id = "next_beats"></div>
+                        <div id = "beats_tempbg" class="rect" style = "width: 1220px;height: 92px;left: 0px;top: 0px;opacity: 1;background: none;"> </div>
+                        <div id = "current_beats" style="position: relative;width: auto;"></div>
+                        <div id = "star" style="animation: rotate 0.2s ease forwards;"></div>
+                    </div>
+                    <div id = "page" class = "mainfont" style = "left: 2px;top: -23px;height: 40px;width:75px;font-size: 24px;background: #171717;z-index: 0;"></div>
+                </div> 
+
+                <div id="videoview" style="position: absolute;left: 50%;transform: translateX(-50%);top: 10px;height: 60vh;width: auto;display: none;">
+                    <video id="video" style="height: 60vh;width: auto;"></video>
+                </div>
+                
+                <div id="settingwindow2" class="settingwindow" style="top: 10px;right: 10px;display: grid;opacity: 0;width: 400px;height: 0px;z-index: 3;
+                    padding-left: 30px;padding-top: 60px;
+                    grid-template-columns: 80px 160px 100px;
+                    grid-template-rows: repeat(9, 60px);">
+
+                </div>  
+            </div>
+        </div>
+
+        <div class="panelwindow_main">
+            <div class="divider" id="divider"></div>
+            <div class="panelwindow" style="width: 330px;height: 90px;padding: 15px 20px;display: grid;grid-template-columns: 90px 50px 90px 50px 100px;grid-template-rows: repeat(2, 50px);">
+                <button id = "audio_on" class = "button" onclick="audio_on_off(this)" style="position: relative;width: 80px;height: 40px;flex: none;background: #02de98;color: #000000;">打击开</button>
+                <button class = "button" style="width: 40px;" onclick="audiooffsetred()">◁</button>
+                <input id = "audio_offset"  class = "input" style="width: 80px;background: #222222;" type="number" placeholder="偏移/ms" maxlength="6" oninput="if(this.value.length>4)this.value=this.value.slice(0,6) " >
+                <button class = "button" style="width: 40px;" onclick="audiooffsetplus()">▷</button>
+                <button class="button" style="width: 40px;background: #ffffffc7;color: #000000;" onclick="audiooffsetreset()">◯</button>
+            </div>
+
+            <div class="panelwindow" style="height: 120px;width: 110px;display: grid;grid-template-columns: 45px 45px;grid-template-rows: repeat(2, 50px);">
+                <button class = "button" style = "width: 40px;height: 40px;background-color: #222222;left: 10px;top: 15px;" onclick="dargshow_switch(this)">D</button>
+                <button class = "button" style = "width: 40px;height: 40px;background-color: #222222;left: 10px;top: 15px;display: none;" onclick="beatcomboswitch(this)">N</button>
+                <button class = "button" style = "width: 40px;height: 40px;background-color: #02de98;color: #000000;left: 10px;top: 15px;" onclick="flickshow_switch(this)">F</button>
+                <button class = "button" style = "width: 40px;height: 40px;background-color: #222222;left: 10px;top: 15px;display: none;" onclick="bga_switch(this)">A</button>
+                <button id = "jubeat_fold" class = "button" style = "height: 40px;width: 40px;background: #222222;left: 10px;top: 15px;" onclick="jubeatchartopen()">J</button>
+                <button id = "phi_fold" class = "button" style = "height: 40px;width: 40px;background: #222222;left: 10px;top: 15px;" onclick="phichartopen()">P</button>
+            </div>
+
+            <div>
+                <div class="panelwindow" style="user-select: none;padding: 15px 20px;display: flex;gap: 10px;height: 40px;width: 400px;">
+                    <button id = "firstpage" class = "button" onclick="pagejump(1-page)" style="width:50px;background: #ffffffc7;color: #000000;">◀</button>
+                    <button id = "prevpage" class = "button" onclick="pagejump(-1)" style="width:50px;">◁</button>
+                    <button id = "pause" class = "button" style = "width: 150px" onclick="pause_pressd(this)">开始</button>
+                    <button id = "nextpage" class = "button" onclick="pagejump(1)" style="width:50px;">&nbsp;▷</button>
+                    <button id = "lastpage" class = "button" onclick="pagejump(chartlength-page-1)" style="width:50px;background: #ffffffc7;color: #000000;">&nbsp;▶</button>
+                    <input id = "jumpto" type="number" placeholder="跳转至" maxlength="3" style = "width:70px;" oninput="if(this.value.length>3)this.value=this.value.slice(0,3)"  class = "input">
+                </div>
+
+                <div class="panelwindow" style="display: flex;gap: 10px;height: 45px;outline: none;width: 440px;margin-top: 5px;">
+                    <div id = "tip" class = "text" style="user-select: none;width:440px;height:50px;background: none;">选择文件后，按下“f”进入全屏模式</div>
+                </div>
+            </div>
+            
+            <div class="panelwindow" style="width: 340px;padding: 15px 20px;height: 90px;display: flex;flex-wrap: wrap;gap: 5px 10px;">
+                <button id = "videoshow" class = "button" onclick="videodisplay(this)" style="position: relative;left: 0px;width: 80px;height: 40px;flex: none;">视频关</button>
+                <button class = "button" style="width: 40px;" onclick="videooffsetred()">◁</button>
+                <input id = "video_offset"  class = "input" style="width: 80px;background: #222222;" type="number" placeholder="偏移/ms" maxlength="6" oninput="if(this.value.length>4)this.value=this.value.slice(0,6)" >
+                <button class = "button" style="width: 40px;" onclick="videooffsetplus()">▷</button>
+                <button class="button" style="width: 40px;background: #ffffffc7;color: #000000;" onclick="videooffsetreset()">◯</button>
+
+                <button class="button" style="width: 25px;height: 25px;background: #ffffffc7;color: #000000;font-size: 14px;font-weight: 100;" onclick="videovolumereset()">V</button>
+                <input class="custom-range" type="range" id="audiosizeslider" min="0" max="100" value="100" style="width: 270px;top: 10px;position: relative;">
+
+                <button class="button" style="width: 25px;height: 25px;background: #ffffffc7;color: #000000;font-size: 14px;" onclick="videosizereset()">S</button>
+                <input class="custom-range" type="range" id="videosizeslider" min="0" max="100" value="60" style="width: 270px;top: 10px;position: relative">
+            </div>
+        </div>
+    </div>
+</body>
+<script>  
+
+</script>
+<script src="JavaScript/Dom.js"></script>
+<script src="JavaScript/Config.js"></script>
+<script src="JavaScript/InitData.js"></script>
+<script src="JavaScript/Functions.js"></script>
+<script src="JavaScript/ChartFetch.js"></script>
+<script src="JavaScript/ChartShowLogic.js"></script>
+<script src="JavaScript/Sounds.js"></script>
+<script src="JavaScript/Buttons.js"></script>
+<script src="JavaScript/Monitor.js"></script>

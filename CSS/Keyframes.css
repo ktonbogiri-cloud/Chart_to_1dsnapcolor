@@ -1,0 +1,74 @@
+@keyframes fadeIn {
+    0% {transform:scale(0.8) translate(var(--x),60px);
+        transform-origin: var(--ox) var(--oy);
+    }
+    100% {transform:scale(1) translate(var(--x),0px);
+        transform-origin: var(--ox) var(--oy);
+    }
+}
+@keyframes fadeIn2 {
+    0% {transform:scale(0.4) translate(var(--x),120px);
+        transform-origin: var(--ox) var(--oy);
+        opacity: 0;
+    }  
+    100% {transform:scale(0.8) translate(var(--x),70px);
+        transform-origin: var(--ox) var(--oy);
+        opacity: 0.8;
+    }
+}
+@keyframes fadeOut {
+    0% {transform:scale(1) translate(var(--x),0px);
+        transform-origin: var(--ox) var(--oy);
+    }
+    100% {transform:scale(0.5) translate(var(--x),-20px);
+        transform-origin: var(--ox) var(--oy);
+        opacity: 0;
+    }
+}
+@keyframes rotater {
+    0% { transform: rotate(-72deg);opacity: 1;}
+    100% { transform: rotate(0deg)}
+}
+@keyframes rotatel {
+    0% { transform: rotate(72deg);opacity: 1;}
+    100% { transform: rotate(0deg)}
+}
+@keyframes notefade {
+    0% {opacity: 0;background: var(--notecolor);transform:scale(0.6)}
+    40% {opacity: 1;transform:scale(0.8)}
+    80%{opacity: 1;background: var(--notecolor);transform:scale(1)}
+    81%{transform:scale(1)}
+    85%{opacity: 1;background: #a8a8a8;color: rgba(255, 255, 255, 1);transform:scale(1.1)}
+    92%{transform:scale(1)}
+    100% {background: #111111;color: rgba(255, 255, 255, 0);text-shadow: none;}
+}
+@keyframes holdfade {
+    0% {transform:scale(1);opacity: 1;background: #ffffff;color: rgba(0, 0, 0, 1);}
+    80% {transform:scale(0.7);background: #111111;color: rgba(0, 0, 0, 0);}
+    90% {transform:scale(0.7);opacity: 0.8;background: #111111;}
+    95% {transform:scale(0.7);opacity: 0.8;background: #a9a9a9;}
+    100% {transform:scale(1);opacity: 1;background: #111111;color: rgba(255, 255, 255, 0);text-shadow: none;}
+}
+@keyframes notedrop {
+    0% {opacity: 1;transform: translate(var(--x),-700px)}
+    100% {opacity: 1;transform: scale(1) translate(var(--x),0px)}
+}
+@keyframes notedrop-fade {
+    0% {opacity: 1;filter: brightness(10);transform: scale(1.2) translate(var(--x),0px)}
+    100% {opacity: 0;transform: scale(1) translate(var(--x),0px)}
+}
+@keyframes holddrop-fade {
+    0% {opacity: 1;transform: scaleX(1.2) translate(var(--x),0px);filter: brightness(3)}
+    90%{opacity: 1;filter: brightness(2)}
+    95%{opacity: 1;}
+    100% {opacity: 0;height: 30px;transform: scale(1) translate(var(--x),0px)}
+}
+
+@keyframes notehit {
+    0% {transform:scale(1.25);transform-origin: var(--tx) var(--cy)}
+    100% {transform:scale(1);transform-origin: var(--tx) var(--cy)}
+}
+@keyframes loading {
+    0% { transform: translateX(0);  }
+    100% { transform: translateX(1500px);  }
+}

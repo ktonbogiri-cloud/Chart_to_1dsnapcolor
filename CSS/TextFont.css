@@ -1,0 +1,40 @@
+.text{
+    font-family: Microsoft YaHei UI;
+    font-size: 14px;
+    color: #ffffff;
+    position:absolute;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #22222248;
+    border-radius: 18px;
+    height: 40px;
+    width: 100px;
+}
+.text2{
+    font-family: Microsoft YaHei UI;
+    font-size: 14px;
+    color: #ffffff;
+    display:flex;
+    align-items: center;
+    background: none;
+    border-radius: 10px;
+    height: 40px;
+    width: 100px;
+}
+.mainfont{
+    user-select: none; 
+    width: 52.5px;
+    height: 27.5px;
+    font-weight: bold;
+    font-family:ITC Avant Garde Gothic;
+    position: absolute;
+    background: #222222;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,194 @@
+#pos{
+    background: none;
+    background-image: url("../OtherTexture/pos2.png");
+    background-size: cover;
+    overflow: hidden;
+    filter: brightness(0.5); 
+    width: 95px;
+    height: 60px; 
+    left: -2px;
+    top: -13px;
+    opacity: 0;
+}#next{
+    font-family: ITC Avant Garde Gothic;
+    color: #ffffff;
+    position: absolute;
+    width:150px;
+    height:20px;
+    left:10px; 
+    top: 5px;;
+}#star{
+    position: absolute;
+    background: none;
+    background-image: url("../OtherTexture/star.png");
+    background-size: cover;
+    transition: left 0.3s ease,opacity 0.5s ease;
+    width: 38px;
+    height: 38px; 
+    left: 1213px;
+    top: 58px;
+    opacity: 0.2;
+    filter: drop-shadow(3px 3px 2px rgb(0, 0, 0));
+}.rect{
+    position: absolute;
+    background: #2a2a2a;
+    font-family: ITC Avant Garde Gothic;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    opacity: 1;
+}
+.tiprect{
+    position: relative;
+    
+}
+
+.button{
+    user-select: none; 
+    position: relative;
+    background-color: #2a2a2a;
+    transition: transform 0.3s;
+    color: #ffffff;
+    border: none;
+    opacity: 0.8;
+    border-radius: 18px;
+    z-index: 10;
+    width: 120px;
+    height: 40px;
+    transition:0.3s;
+    box-shadow: 
+        4px 4px 8px rgba(0, 0, 0, 0.4);
+}.button:hover{
+    scale: 1.05;
+    opacity: 1;
+    filter: brightness(1.6);
+}.button:active{
+    transform: scale(1.2);
+    filter: brightness(1.6);
+}
+
+.button2{
+    user-select: none; 
+    position: relative;
+    background-color: #2a2a2a;
+    transition: transform 0.3s;
+    color: #ffffff;
+    border: none;
+    opacity: 0;
+    border-radius: 18px;
+    z-index: 10;
+    width: 120px;
+    height: 40px;
+    transition:0.3s;
+}.button2:hover {
+    scale: 1.05;
+    opacity: 1;
+}
+
+.buttonbg{
+    user-select: none; 
+    position: relative;
+    background-color: #2f2f2f;
+    transition: transform 0.3s;
+    color: #ffffff;
+    border: none;
+    opacity: 1;
+    border-radius: 18px;
+    z-index: 10;
+    width: 70px;
+    height: 40px;
+    transition:0.3s;
+    box-shadow: 
+        inset 2px 2px 4px rgba(0, 0, 0, 0.6),
+        inset -2px -2px 4px rgba(255, 255, 255, 0.1);
+}
+
+.input{
+    font-family: ITC Avant Garde Gothic;
+    background-color: #1d1d1d;
+    border-radius: 10px;
+    border: none;
+    color:#ffffff;
+    text-align: center;
+    outline: none; 
+    font-size: 16px;
+    height: 40px;
+    width: 100px;
+}.input::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+}.input:focus{
+    background-color: #070707;
+}.input::placeholder{
+    font-size: 14px;
+}
+
+.border{
+    position: fixed;
+    width: 10000px;
+    height: 100vw;
+    left: -6000px;
+    background: #3c3c3c;
+    overflow: auto;
+    opacity: 0.5;
+    background: repeating-linear-gradient(
+        120deg,
+        #505050 0px,#505050 50px,
+        #3c3c3c 50px,#3c3c3c 100px
+    );
+    border-radius: 4px;
+    animation: none;
+}
+.border::after{
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background:linear-gradient(0deg,#ffffff00 0px,#00000000 300px,#00000080 350px,#000000 100%)
+}
+.borderstar{
+    content: "";
+    position: absolute;
+    background-image: url('notes/star.png');
+    background-size: contain;
+    opacity: 0.3;
+    top: 100px;
+    left: 0px;
+    width: 1345px;
+    height: 32px;
+    animation: loading 3.5s linear forwards;
+}
+.blur-mask {
+    position: fixed;
+    top: 100px;
+    left: 150px;
+    width: 200px;
+    height: 150px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.custom-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 200px;
+    height: 6px;
+    background: #505050;
+    border-radius: 3px;
+    outline: none;
+}
+
+.custom-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 18px;
+    background: #fdfdfd;
+    border-radius: 9px;
+    cursor: pointer;
+}

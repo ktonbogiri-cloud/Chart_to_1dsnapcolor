@@ -1,0 +1,166 @@
+.mainwindow{
+    background: #303030;
+    display: flex;
+    flex-direction: column; 
+    height: 100vh;
+}
+.chartplaywindow{
+    zoom: 0.8;
+    position: relative;
+    user-select: none;
+    overflow: hidden;
+    padding: 20px;
+    flex: 1;
+    background: #000000;
+}
+.chartplaywindow::before{
+    content: "";
+    background-size: cover;
+    inset: 0;
+    opacity: 0;
+    filter: blur(15px) brightness(0.8);
+}
+.divider {
+    font-size: 24px;
+    position: absolute;
+    top: 10px;
+    left: -30px;
+    z-index: 99;
+    width: 30px;
+    height: 30px;
+    background: #02de98;
+    user-select: none;
+    opacity: 0.7;
+    transition: 0.3s ease-in;
+    border-radius: 20px;
+}
+.divider:hover{opacity: 1;}
+
+.upwindow{
+    user-select: none;
+    overflow: hidden;
+    flex: 80%;
+    flex-direction: row; 
+    display: flex;
+    background: #2d2d2d;
+}
+.panelwindow_main{
+    background: #303030;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 12px;
+    width: 1315px;
+    display: flex;
+    gap: 5px;
+    flex: 1;
+    padding: 5px 5px;
+    z-index: 10;
+}
+.panelwindow{
+    overflow: hidden;
+    flex: 0 0 auto;
+    user-select: none;
+    outline: none;
+    z-index: 9;
+    background: #cacaca1e;
+    border-radius: 10px;
+}
+
+.chartshowwindow{
+    width:1380px;
+    height: 0px;
+    transition: height 0.3s ease;
+    background: #303030;
+    border-radius: 16px;
+}
+.chartshowwindow.open{
+    height: 1000px;
+}
+.settingwindow{
+    margin-right: 10px;
+    background: #cacaca1e;
+    border-radius: 16px;
+    overflow-x: hidden;
+    white-space: nowrap;
+    opacity: 1;
+    transition: 0.5s ease-out;
+    user-select: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 7px 20px ;
+    z-index: 12;
+    width: 500px;
+    padding-left: 30px;
+    padding-top: 10px;
+}
+.settingwindow::-webkit-scrollbar {
+  display: none;
+}
+.main{
+    position: absolute;
+    width: 1380px;
+    height: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 20px;
+    transition: transform 0.4s ease; 
+    z-index: 10;
+}
+
+.mainhorizon{
+    z-index: 15;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #00000000;
+    opacity: 0;
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    height: 20px;
+    width: 100%;
+    transform: translateX(-50%);
+    transition: 0.4s ease;
+}
+.mainhorizon:hover{
+    opacity: 1;
+}
+.mainhorizon::-webkit-slider-thumb {
+    border-radius: 12px;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 60px;
+    height: 30px;
+    background: #fdfdfd;
+    cursor: pointer;
+}
+
+.mainheight{
+    z-index: 50;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #00000000;
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+    width: min(90vw,90vh);
+    height: 10px; 
+    transform-origin: top right;
+    transform: rotate(90deg) translateY(0px); 
+    transition: 0.4s ease;
+}
+.mainheight:hover{
+    opacity: 1;
+}
+.mainheight::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    border-radius: 12px;
+    appearance: none;
+    width: 60px;
+    height: 30px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
